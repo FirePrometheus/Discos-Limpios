@@ -33,20 +33,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "discos-limpios"
-version = "2.0.0"
-dependencies = [
- "blake3",
- "libloading 0.8.9",
- "rayon",
- "regex",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
-]
-
-[[package]]
 name = "android_system_properties"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -642,6 +628,20 @@ dependencies = [
  "option-ext",
  "redox_users",
  "windows-sys 0.101.0",
+]
+
+[[package]]
+name = "discos-limpios"
+version = "2.0.0"
+dependencies = [
+ "blake3",
+ "libloading 0.8.9",
+ "rayon",
+ "regex",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
 ]
 
 [[package]]
