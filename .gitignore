@@ -1,0 +1,17 @@
+# Dependencias y compilación
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+
+# Binarios generados
+*.exe
+dist/
+
+# SDK de terceros (se descarga con scripts/obtener-everything-sdk.ps1)
+Everything64.dll
+sdk/
+
+# Versión prototipo y archivos locales
+v1-python/
+build.log
+*.tmp

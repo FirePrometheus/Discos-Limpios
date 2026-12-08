@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Discos+Limpios</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Chakra Petch";font-weight:400;src:url(fonts/chakra-petch-latin-400-normal.woff2) format("woff2"),url(fonts/chakra-petch-latin-ext-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:500;src:url(fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;src:url(fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:400;src:url(fonts/chakra-petch-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+:root{
+  /* negro volcánico */
+  --obsidian:#0b0909; --basalt:#141010; --ash:#1c1614; --slag:#2c221f; --slag-2:#3a2d29;
+  /* rojo volcánico */
+  --magma:#d6301e; --magma-hot:#ff5a36; --ember:#8e1a12; --magma-dim:rgba(214,48,30,.14);
+  /* verde selva valdiviana */
+  --selva:#2f8a4f; --helecho:#6fd184; --musgo:#1b4a2f; --selva-dim:rgba(47,138,79,.16);
+  --amber:#e8a03a;
+  --text:#ede4dc; --text-dim:#a6998f; --text-faint:#6f635c;
+  --cut:14px;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Chakra Petch","Segoe UI",sans-serif; color:var(--text); background:var(--obsidian); font-weight:500;
+  background-image:
+    radial-gradient(1100px 600px at 100% -10%, rgba(214,48,30,.20), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(47,138,79,.18), transparent 60%),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:auto,auto,32px 32px,32px 32px; background-attachment:fixed;
+}
+/* helechos de fondo */
+body::before,body::after{content:"";position:fixed;pointer-events:none;width:420px;height:420px;opacity:.10;background-repeat:no-repeat;background-size:contain;z-index:0}
+body::before{left:-60px;bottom:-40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%236fd184'%3E%3Cpath d='M20 195 Q70 120 150 20' stroke='%236fd184' stroke-width='3' fill='none'/%3E%3Cpath d='M40 160 q-25 -10 -34 -32 q22 4 34 32z M52 140 q-25 -12 -30 -36 q22 8 30 36z M66 118 q-24 -14 -26 -38 q20 10 26 38z M80 98 q-22 -14 -22 -38 q18 10 22 38z M95 78 q-20 -14 -18 -36 q16 10 18 36z M110 60 q-18 -12 -14 -32 q14 8 14 32z M48 158 q22 -16 46 -14 q-16 18 -46 14z M62 136 q22 -16 46 -14 q-16 18 -46 14z M76 114 q20 -16 44 -14 q-16 18 -44 14z M90 94 q20 -14 40 -12 q-14 16 -40 12z M104 74 q18 -14 36 -12 q-12 16 -36 12z M118 56 q16 -12 30 -10 q-10 14 -30 10z'/%3E%3C/g%3E%3C/svg%3E")}
+body::after{right:-80px;top:120px;transform:scaleX(-1) rotate(-20deg);background-image:inherit;opacity:.06}
+body::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%236fd184'%3E%3Cpath d='M20 195 Q70 120 150 20' stroke='%236fd184' stroke-width='3' fill='none'/%3E%3Cpath d='M40 160 q-25 -10 -34 -32 q22 4 34 32z M52 140 q-25 -12 -30 -36 q22 8 30 36z M66 118 q-24 -14 -26 -38 q20 10 26 38z M80 98 q-22 -14 -22 -38 q18 10 22 38z M95 78 q-20 -14 -18 -36 q16 10 18 36z M48 158 q22 -16 46 -14 q-16 18 -46 14z M62 136 q22 -16 46 -14 q-16 18 -46 14z M76 114 q20 -16 44 -14 q-16 18 -44 14z M90 94 q20 -14 40 -12 q-14 16 -40 12z'/%3E%3C/g%3E%3C/svg%3E")}
+header,nav,main{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:16px;padding:18px 28px 12px;border-bottom:1px solid var(--slag)}
+header img{width:52px;height:52px;filter:drop-shadow(0 0 14px rgba(214,48,30,.45))}
+h1{margin:0;font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+h1 span{color:var(--magma)}
+.subtitle{color:var(--text-dim);font-size:13.5px;margin-top:2px;letter-spacing:.3px}
+.spacer{flex:1}
+.engine{font-family:var(--mono);font-size:12px;padding:6px 12px;border:1px solid var(--slag-2);background:var(--basalt);color:var(--text-dim);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.engine b{color:var(--helecho);font-weight:600}
+.engine.off b{color:var(--amber)}
+.engine i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--helecho);margin-right:7px;box-shadow:0 0 8px var(--helecho)}
+.engine.off i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+nav{display:flex;gap:4px;padding:12px 28px 0}
+nav button{font:inherit;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:var(--text-dim);background:transparent;border:none;
+  padding:10px 20px;cursor:pointer;position:relative;transition:.15s}
+nav button:hover{color:var(--text)}
+nav button.active{color:var(--text);background:linear-gradient(180deg,var(--magma-dim),transparent)}
+nav button.active::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--magma);box-shadow:0 0 10px var(--magma)}
+main{padding:20px 28px 40px}
+.tab{display:none}.tab.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1}}
+.card{background:linear-gradient(180deg,rgba(28,22,20,.92),rgba(18,14,13,.92));border:1px solid var(--slag);padding:20px 22px;margin-bottom:18px;position:relative;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.card::before{content:"";position:absolute;left:0;top:0;width:60px;height:2px;background:var(--magma);box-shadow:0 0 12px var(--magma)}
+.card h2{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text)}
+.card h2 small{color:var(--magma);font-family:var(--mono);font-size:11px;margin-right:8px;letter-spacing:0}
+.hint{color:var(--text-dim);font-size:13.5px;margin:0 0 14px;line-height:1.5}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.drive{padding:14px 16px;background:var(--basalt);border:1px solid var(--slag);position:relative;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.drive .top{display:flex;align-items:baseline;gap:10px}
+.drive .letter{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--magma-hot)}
+.drive .label{color:var(--text-dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:8px;background:#241c1a;margin:12px 0 8px;position:relative;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--musgo),var(--selva));box-shadow:0 0 10px rgba(47,138,79,.5)}
+.bar.warn>div{background:linear-gradient(90deg,#7a4a12,var(--amber))}
+.bar.crit>div{background:linear-gradient(90deg,var(--ember),var(--magma));box-shadow:0 0 10px rgba(214,48,30,.6)}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.35) 9px 10px)}
+.nums{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--text-dim);white-space:nowrap}
+.btn{font:inherit;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:12.5px;border:none;cursor:pointer;padding:9px 16px;
+  background:var(--magma);color:#fff;transition:.15s;display:inline-flex;align-items:center;gap:6px;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn:hover{background:var(--magma-hot);box-shadow:0 0 18px rgba(255,90,54,.4)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--slag-2)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--magma);color:var(--magma-hot)}
+.btn.green{background:var(--selva)}
+.btn.green:hover{background:#3aa35f;box-shadow:0 0 18px rgba(111,209,132,.35)}
+.btn.small{padding:5px 11px;font-size:11.5px}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+input[type=text],input[type=number],textarea{font:inherit;font-family:var(--mono);font-size:13.5px;color:var(--text);background:#0f0c0b;border:1px solid var(--slag-2);padding:9px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--magma);box-shadow:0 0 0 1px var(--magma),0 0 14px rgba(214,48,30,.25)}
+input[type=checkbox]{accent-color:var(--magma);width:16px;height:16px}
+textarea{width:100%;min-height:150px;resize:vertical;line-height:1.55}
+label{color:var(--text-dim);font-size:13.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row input[type=text]{flex:1;min-width:260px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:13px;margin-bottom:14px}
+.crumbs a{color:var(--helecho);cursor:pointer}.crumbs a:hover{color:#a5f0b3;text-decoration:underline}
+.crumbs .sep{color:var(--magma)}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+.stat{background:var(--basalt);border:1px solid var(--slag);border-left:2px solid var(--magma);padding:10px 16px;min-width:140px}
+.stat b{display:block;font-family:var(--mono);font-size:19px;font-weight:600;color:var(--text)}
+.stat small{color:var(--text-dim);font-size:12px;letter-spacing:.5px}
+.stat.green{border-left-color:var(--selva)}.stat.green b{color:var(--helecho)}
+.stat.red b{color:var(--magma-hot)}
+#treemap{position:relative;height:440px;overflow:hidden;background:#0d0a0a;border:1px solid var(--slag)}
+.tile{position:absolute;border:1px solid #0b0909;padding:6px 8px;overflow:hidden;cursor:pointer;color:#fff;transition:filter .12s}
+.tile:hover{filter:brightness(1.25);z-index:2;outline:1px solid var(--magma-hot)}
+.tile .tn{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tile .ts{font-family:var(--mono);font-size:11.5px;opacity:.9}
+.tile.files{cursor:default;background:repeating-linear-gradient(135deg,#2a211e,#2a211e 6px,#211a18 6px,#211a18 12px)!important;color:var(--text-dim)}
+.tile.prot::after{content:"⛨";position:absolute;right:6px;top:3px;font-size:13px;color:var(--helecho);text-shadow:0 0 6px var(--helecho)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--text-faint);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;padding:8px;border-bottom:1px solid var(--slag-2)}
+td{padding:7px 8px;border-bottom:1px solid #221a18;vertical-align:middle}
+tr:hover td{background:rgba(214,48,30,.06)}
+td.num{text-align:right;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+td.path{word-break:break-all}
+td.act{white-space:nowrap;text-align:right}
+.mini{height:5px;background:#241c1a;min-width:80px;overflow:hidden}
+.mini>div{height:100%;background:linear-gradient(90deg,var(--ember),var(--magma))}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;padding:2px 7px;margin-left:6px;vertical-align:middle;letter-spacing:.5px;text-transform:uppercase}
+.badge.cloud{background:rgba(111,180,209,.12);color:#8fc6dc;border:1px solid rgba(111,180,209,.3)}
+.badge.prot{background:var(--selva-dim);color:var(--helecho);border:1px solid rgba(111,209,132,.35)}
+.badge.ok{background:var(--selva-dim);color:var(--helecho);border:1px solid rgba(111,209,132,.35)}
+.badge.maybe{background:rgba(232,160,58,.12);color:var(--amber);border:1px solid rgba(232,160,58,.35)}
+a.lnk{color:var(--helecho);cursor:pointer;font-weight:600}
+a.lnk:hover{color:#a5f0b3}
+.progress{margin:14px 0 0;padding:12px 16px;background:#100c0b;border:1px solid var(--slag);font-size:13px;color:var(--text-dim);display:none;font-family:var(--mono)}
+.progress.on{display:block}
+.progress .pb{height:3px;background:#241c1a;overflow:hidden;margin-top:10px}
+.progress .pb>div{height:100%;width:30%;background:linear-gradient(90deg,transparent,var(--magma-hot),var(--helecho),transparent);animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{0%{margin-left:-30%}100%{margin-left:100%}}
+.cur{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:11.5px;margin-top:4px;color:var(--text-faint)}
+.group{border:1px solid var(--slag);margin-bottom:8px;background:var(--basalt)}
+.group summary{cursor:pointer;padding:10px 14px;display:flex;gap:12px;align-items:center;list-style:none}
+.group summary::-webkit-details-marker{display:none}
+.group summary::before{content:"▸";color:var(--magma);font-size:12px}
+.group[open] summary::before{content:"▾"}
+.group summary .gn{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.group[open] summary{border-bottom:1px solid var(--slag);background:rgba(214,48,30,.05)}
+.group .files{padding:6px 10px 10px}
+.frow{display:flex;gap:10px;align-items:center;padding:5px 4px;font-size:13px;font-family:var(--mono)}
+.frow .fp{flex:1;word-break:break-all;color:var(--text)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--selva-dim);border:1px solid rgba(111,209,132,.35);padding:5px 6px 5px 12px;font-family:var(--mono);font-size:12.5px;margin:3px}
+.chip button{border:none;background:var(--magma);color:#fff;width:20px;height:20px;cursor:pointer;line-height:18px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:1100px){.two{grid-template-columns:1fr}}
+h3{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin:0 0 8px;font-weight:600}
+h3::before{content:"// ";color:var(--magma)}
+.toast{position:fixed;right:24px;bottom:24px;max-width:480px;background:#10140f;border:1px solid var(--selva);border-left:3px solid var(--helecho);color:var(--text);padding:13px 18px;
+  font-size:13.5px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:50;box-shadow:0 0 24px rgba(47,138,79,.25)}
+.toast.on{opacity:1;transform:none}
+.toast.err{background:#160d0b;border-color:var(--magma);border-left-color:var(--magma-hot);box-shadow:0 0 24px rgba(214,48,30,.3)}
+dialog{border:1px solid var(--magma);padding:0;background:var(--ash);color:var(--text);max-width:660px;width:92%;box-shadow:0 0 50px rgba(214,48,30,.3)}
+dialog::backdrop{background:rgba(5,3,3,.7);backdrop-filter:blur(3px)}
+dialog .dh{padding:16px 22px 6px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:15px}
+dialog .dh::before{content:"⚠ ";color:var(--magma-hot)}
+dialog .db{padding:4px 22px 10px;font-size:13.5px;max-height:50vh;overflow:auto;color:var(--text-dim)}
+dialog .db b{color:var(--text)}
+dialog .db ul{padding-left:18px;margin:8px 0;font-family:var(--mono);font-size:12px}
+dialog .df{padding:12px 22px 18px;display:flex;gap:10px;justify-content:flex-end}
+.empty{color:var(--text-faint);font-size:13px;padding:14px 4px;font-family:var(--mono)}
+.foot{color:var(--text-faint);font-size:12px;text-align:center;margin-top:10px;font-family:var(--mono)}
+.switch{display:flex;gap:10px;align-items:center;margin:10px 0}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--obsidian)}::-webkit-scrollbar-thumb{background:var(--slag-2)}::-webkit-scrollbar-thumb:hover{background:var(--ember)}
+::selection{background:var(--magma);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="">
+  <div>
+    <h1>Discos<span>+</span>Limpios</h1>
+    <div class="subtitle">Mapa de discos, duplicados y cachés. Lo protegido no se toca.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="engine" id="engine"><i></i>Motor: <b>…</b></div>
+</header>
+<nav>
+  <button data-tab="map" class="active">Unidades y mapa</button>
+  <button data-tab="dupes">Duplicados</button>
+  <button data-tab="caches">Cachés</button>
+  <button data-tab="rules">Reglas</button>
+</nav>
+<main>
+  <!-- ===================== MAPA ===================== -->
+  <section class="tab active" id="tab-map">
+    <div class="card">
+      <h2><small>01</small>Unidades</h2>
+      <p class="hint">Elige una unidad o escribe una carpeta. Los archivos de OneDrive que están solo en la nube se cuentan aparte y nunca se descargan.</p>
+      <div class="grid" id="drives"></div>
+      <div class="row" style="margin-top:16px">
+        <input type="text" id="scanPath" placeholder="C:\Users\tu-usuario\AppData\Local">
+        <button class="btn" onclick="startScan(document.getElementById('scanPath').value)">Analizar carpeta</button>
+      </div>
+      <div class="progress" id="scanProg"><span id="scanProgTxt"></span><span class="cur" id="scanCur"></span><div class="pb"><div></div></div>
+        <div style="margin-top:8px"><button class="btn ghost small" onclick="cancelJob(scanJob)">Cancelar</button></div></div>
+    </div>
+    <div class="card" id="mapCard" style="display:none">
+      <h2><small>02</small>Mapa de uso</h2>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="summary" id="mapSummary"></div>
+      <div id="treemap"></div>
+      <div class="two" style="margin-top:20px">
+        <div>
+          <h3>Subcarpetas</h3>
+          <table><thead><tr><th>Carpeta</th><th></th><th style="text-align:right">Tamaño</th><th></th></tr></thead><tbody id="subTable"></tbody></table>
+        </div>
+        <div>
+          <h3>Archivos más grandes aquí</h3>
+          <table><thead><tr><th>Archivo</th><th style="text-align:right">Tamaño</th><th></th></tr></thead><tbody id="fileTable"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DUPLICADOS ===================== -->
+  <section class="tab" id="tab-dupes">
+    <div class="card">
+      <h2><small>03</small>Buscar duplicados</h2>
+      <p class="hint">Agrega una o más carpetas. Los archivos locales se comparan por contenido (BLAKE3). Los que están solo en la nube de OneDrive se comparan por nombre y tamaño, sin descargarlos. Lo protegido aparece, pero no se puede marcar.</p>
+      <div class="row">
+        <input type="text" id="dupPath" placeholder="D:\  o  C:\Users\tu-usuario\OneDrive">
+        <button class="btn ghost" onclick="addDupRoot()">Agregar</button>
+      </div>
+      <div id="dupRoots" style="margin:10px 0"></div>
+      <div class="row">
+        <label>Tamaño mínimo <input type="number" id="dupMin" min="0" step="0.5" style="width:90px"> MB</label>
+        <button class="btn" onclick="startDupes()">Buscar duplicados</button>
+      </div>
+      <div class="progress" id="dupProg"><span id="dupProgTxt"></span><span class="cur" id="dupCur"></span><div class="pb"><div></div></div>
+        <div style="margin-top:8px"><button class="btn ghost small" onclick="cancelJob(dupJob)">Cancelar</button></div></div>
+    </div>
+    <div class="card" id="dupCard" style="display:none">
+      <h2><small>04</small>Resultados</h2>
+      <div class="summary" id="dupSummary"></div>
+      <div class="toolbar">
+        <button class="btn ghost small" onclick="autoMark()">Marcar copias sobrantes</button>
+        <button class="btn ghost small" onclick="clearMarks()">Desmarcar todo</button>
+        <span class="spacer"></span>
+        <span id="selInfo" style="color:var(--text-dim);font-size:13px;font-family:var(--mono)"></span>
+        <button class="btn" onclick="trashMarked()">Enviar marcados a la papelera</button>
+      </div>
+      <div id="dupGroups"></div>
+      <div style="text-align:center"><button class="btn ghost small" id="dupMore" onclick="renderGroups()">Mostrar más grupos</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== CACHÉS ===================== -->
+  <section class="tab" id="tab-caches">
+    <div class="card">
+      <h2><small>05</small>Cachés y temporales</h2>
+      <p class="hint">Solo se envían a la papelera los archivos con la antigüedad mínima que indiques. Vacía la papelera desde Windows para liberar el espacio. Esta app nunca vacía papeleras.</p>
+      <button class="btn" onclick="scanCaches()">Revisar cachés</button>
+      <div class="progress" id="cacheProg"><span>Revisando…</span><span class="cur" id="cacheCur"></span><div class="pb"><div></div></div></div>
+      <div id="cacheOut" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- ===================== REGLAS ===================== -->
+  <section class="tab" id="tab-rules">
+    <div class="card">
+      <h2><small>06</small>Reglas de protección</h2>
+      <p class="hint">Todo lo que coincida aparece con <span class="badge prot">⛨ protegido</span> y nunca se puede enviar a la papelera. Las carpetas del sistema (Windows, Program Files, raíces de unidad) están siempre protegidas.</p>
+      <div class="two">
+        <div><h3>Carpetas protegidas</h3><small style="color:var(--text-faint)">Una por línea. Admite * y %USERPROFILE%.</small><textarea id="rPaths"></textarea></div>
+        <div><h3>Palabras protegidas</h3><small style="color:var(--text-faint)">Palabra completa en cualquier parte de la ruta.</small><textarea id="rKw"></textarea></div>
+        <div><h3>Extensiones protegidas</h3><small style="color:var(--text-faint)">Audio, proyectos, arte…</small><textarea id="rExt" style="min-height:110px"></textarea></div>
+        <div>
+          <h3>Ajustes</h3>
+          <div class="switch"><input type="checkbox" id="rEv"><label for="rEv">Usar el índice de Everything cuando esté disponible</label></div>
+          <div class="row" style="margin:10px 0"><label>Antigüedad mínima caché NVIDIA <input type="number" id="rNv" style="width:90px"> días</label></div>
+          <div class="row" style="margin:10px 0"><label>Antigüedad mínima temporales <input type="number" id="rTmp" style="width:90px"> días</label></div>
+          <div class="row" style="margin:10px 0"><label>Tamaño mínimo duplicados <input type="number" id="rDup" step="0.5" style="width:90px"> MB</label></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn green" onclick="saveRules()">Guardar reglas</button></div>
+    </div>
+    <div class="card">
+      <h2><small>07</small>Probar una ruta</h2>
+      <div class="row"><input type="text" id="testPath" placeholder="Pega una ruta para ver si está protegida"><button class="btn ghost" onclick="testRule()">Probar</button></div>
+      <p id="testOut" style="margin:10px 0 0"></p>
+    </div>
+  </section>
+  <div class="foot">Todo lo que se elimina va a la Papelera de reciclaje · si algo no cabe, Windows avisa antes de borrarlo</div>
+</main>
+
+<dialog id="dlg"><div class="dh" id="dlgH"></div><div class="db" id="dlgB"></div>
+  <div class="df"><button class="btn ghost" id="dlgNo">Cancelar</button><button class="btn" id="dlgYes">Enviar a la papelera</button></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const invoke = (cmd, args) => window.__TAURI__.core.invoke(cmd, args || {});
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const J = x => esc(JSON.stringify(x));
+function fmt(b){ if(b==null) return "—"; const u=["B","KB","MB","GB","TB"]; let i=0, v=b; while(v>=1024&&i<u.length-1){v/=1024;i++} return (i>=3? v.toFixed(2): v.toFixed(i?1:0)).replace(".",",")+" "+u[i]; }
+const N = n => (n||0).toLocaleString("es-CL");
+function pct(a,b){ return b? Math.round(a/b*100):0 }
+const errMsg = e => typeof e==="string"? e : (e && e.message) || String(e);
+function toast(msg, err){ const t=$("toast"); t.textContent=msg; t.className="toast on"+(err?" err":""); clearTimeout(t._h); t._h=setTimeout(()=>t.className="toast",4800); }
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab));
+});
+
+async function poll(id, onProg){
+  while(true){
+    const j = await invoke("job_status",{id});
+    if(onProg) onProg(j);
+    if(j.state!=="running") return j;
+    await new Promise(r=>setTimeout(r,400));
+  }
+}
+function cancelJob(id){ if(id) invoke("cancel_job",{id}); }
+
+function confirmTrash(title, items){
+  return new Promise(res=>{
+    $("dlgH").textContent=title;
+    const total=items.reduce((a,i)=>a+(i.size||0),0);
+    $("dlgB").innerHTML=`<p>Se enviarán <b>${items.length}</b> elemento(s)${total?` (<b>${fmt(total)}</b>)`:""} a la Papelera de reciclaje. Podrás recuperarlos desde ahí.</p><ul>`+
+      items.slice(0,40).map(i=>`<li>${esc(i.path)}</li>`).join("")+(items.length>40?`<li>… y ${items.length-40} más</li>`:"")+"</ul>";
+    const d=$("dlg"); d.showModal();
+    $("dlgYes").onclick=()=>{d.close();res(true)}; $("dlgNo").onclick=()=>{d.close();res(false)};
+  });
+}
+async function trashPaths(items, title){
+  if(!items.length) return false;
+  if(!await confirmTrash(title||"Enviar a la papelera", items)) return false;
+  try{
+    const r=await invoke("trash",{paths:items.map(i=>i.path)});
+    if(r.ok) toast(`${r.count} elemento(s) enviados a la papelera.`);
+    else toast("Algunos elementos no se pudieron enviar: "+r.errors.join(", "),true);
+    return r.ok;
+  }catch(e){ toast(errMsg(e),true); return false; }
+}
+function openPath(p){ invoke("open_path",{path:p}).catch(e=>toast(errMsg(e),true)); }
+
+async function loadEngine(){
+  try{
+    const e=await invoke("engine_info");
+    const el=$("engine");
+    if(e.everything && e.use_everything){ el.className="engine"; el.innerHTML=`<i></i>Motor: <b>Everything ${esc(e.everything)}</b> · índice instantáneo`; }
+    else { el.className="engine off"; el.innerHTML=`<i></i>Motor: <b>recorrido paralelo</b>${e.use_everything?" · Everything no disponible":""}`; }
+  }catch(e){}
+}
+
+// ===================== MAPA =====================
+let scanJob=null, curView=null;
+async function loadDrives(){
+  const ds=await invoke("drives");
+  $("drives").innerHTML=ds.map(d=>{
+    const p=pct(d.used,d.total), free=100-p, cls=free<10?"crit":free<20?"warn":"";
+    return `<div class="drive"><div class="top"><span class="letter">${esc(d.root.replace("\\",""))}</span><span class="label">${esc(d.label||"sin nombre")}</span></div>
+      <div class="bar ${cls}"><div style="width:${p}%"></div></div>
+      <div class="nums"><span>${fmt(d.free)} libre · ${free}%</span><span>de ${fmt(d.total)}</span></div>
+      <div style="margin-top:12px;display:flex;gap:6px"><button class="btn small" onclick='startScan(${J(d.root)})'>Analizar</button>
+      <button class="btn ghost small" onclick='addDupRoot(${J(d.root)});toast("Agregada a duplicados")'>+ Duplicados</button></div></div>`;
+  }).join("");
+}
+async function startScan(root){
+  root=(root||"").trim(); if(!root) return toast("Escribe una carpeta",true);
+  try{
+    const j=await invoke("start_scan",{root}); scanJob=j.id;
+    $("scanProg").classList.add("on");
+    const f=await poll(j.id,j=>{const p=j.progress||{};
+      $("scanProgTxt").textContent=`${p.engine||""} › ${p.phase||""} · ${N(p.files)} archivos · ${N(p.dirs)} carpetas · ${fmt(p.bytes||0)} · ${j.elapsed}s`;
+      $("scanCur").textContent=p.current||"";});
+    $("scanProg").classList.remove("on");
+    if(f.state==="error") return toast(f.error,true);
+    if(f.state==="cancelled") toast("Análisis cancelado: los resultados son parciales.");
+    else toast(`Mapa listo en ${f.elapsed}s con ${(f.progress||{}).engine||""}.`);
+    $("mapCard").style.display="block"; await showPath(null);
+    $("mapCard").scrollIntoView({behavior:"smooth"});
+  }catch(e){ $("scanProg").classList.remove("on"); toast(errMsg(e),true); }
+}
+const PALETTE=["#a8251a","#2f8a4f","#c2401f","#1f6b3c","#7d1a12","#3f9d5c","#d6301e","#255c3b","#93321c","#4f8f5e","#b5311f","#174a2e"];
+async function showPath(path){
+  const v=await invoke("tree",{job:scanJob,path:path||null});
+  curView=v;
+  $("crumbs").innerHTML=v.crumbs.map((c,i)=> i===v.crumbs.length-1? `<b>${esc(c.name)}</b>` : `<a onclick='showPath(${J(c.path)})'>${esc(c.name)}</a><span class="sep">›</span>`).join("");
+  $("mapSummary").innerHTML=`<div class="stat red"><b>${fmt(v.size)}</b><small>tamaño total</small></div>
+    <div class="stat"><b>${fmt(v.local)}</b><small>ocupa en este disco</small></div>
+    <div class="stat green"><b>${fmt(v.cloud)}</b><small>solo en la nube</small></div>
+    <div class="stat"><b>${N(v.files)}</b><small>archivos</small></div>
+    ${v.protected?`<div class="stat green"><b>⛨</b><small>${esc(v.protected)}</small></div>`:""}
+    <div class="stat" style="border:none;background:none;padding-top:18px"><a class="lnk" onclick='openPath(${J(v.path)})'>Abrir en el Explorador ↗</a></div>`;
+  drawTreemap(v);
+  const maxc=v.children[0]?v.children[0].size:1;
+  $("subTable").innerHTML=v.children.length? v.children.slice(0,300).map(c=>`<tr>
+     <td class="path">${c.has_children||c.files?`<a class="lnk" onclick='showPath(${J(c.path)})'>${esc(c.name)}</a>`:esc(c.name)}
+       ${c.cloud>0&&c.local===0?'<span class="badge cloud">nube</span>':""}${c.protected?`<span class="badge prot" title="${esc(c.protected)}">⛨</span>`:""}</td>
+     <td><div class="mini"><div style="width:${pct(c.size,maxc)}%"></div></div></td>
+     <td class="num">${fmt(c.size)}</td>
+     <td class="act"><button class="btn ghost small" title="Abrir en el Explorador" onclick='openPath(${J(c.path)})'>↗</button>
+       <button class="btn small" ${c.protected?"disabled":""} title="${c.protected?esc(c.protected):"Enviar carpeta a la papelera"}" onclick='trashOne(${J(c.path)},${c.size})'>✕</button></td></tr>`).join("")
+     : `<tr><td colspan="4" class="empty">Sin subcarpetas.</td></tr>`;
+  $("fileTable").innerHTML=v.top.length? v.top.map(f=>`<tr>
+     <td class="path">${esc(f.name)}${f.cloud?'<span class="badge cloud">nube</span>':""}${f.protected?`<span class="badge prot" title="${esc(f.protected)}">⛨</span>`:""}</td>
+     <td class="num">${fmt(f.size)}</td>
+     <td class="act"><button class="btn ghost small" onclick='openPath(${J(f.path)})'>↗</button>
+       <button class="btn small" ${f.protected?"disabled":""} title="${f.protected?esc(f.protected):"Enviar a la papelera"}" onclick='trashOne(${J(f.path)},${f.size})'>✕</button></td></tr>`).join("")
+     : `<tr><td colspan="3" class="empty">Sin archivos sueltos en esta carpeta.</td></tr>`;
+}
+async function trashOne(path,size){
+  if(await trashPaths([{path,size}],"Enviar a la papelera")) toast("Enviado a la papelera. Vuelve a analizar para actualizar el mapa.");
+}
+function squarify(items,x,y,w,h){
+  const total=items.reduce((a,i)=>a+i.value,0); if(!total) return [];
+  const scale=w*h/total; let rest=items.map(i=>Object.assign({},i,{a:i.value*scale})); const out=[]; let row=[];
+  const worst=(r,side)=>{ if(!r.length) return Infinity; const s=r.reduce((a,i)=>a+i.a,0); let mx=0,mn=Infinity; r.forEach(i=>{mx=Math.max(mx,i.a);mn=Math.min(mn,i.a)}); return Math.max(side*side*mx/(s*s), s*s/(side*side*mn)); };
+  const place=r=>{ const s=r.reduce((a,i)=>a+i.a,0);
+    if(w>=h){ const cw=s/h; let cy=y; r.forEach(i=>{const rh=i.a/cw; out.push(Object.assign(i,{x,y:cy,w:cw,h:rh})); cy+=rh}); x+=cw; w-=cw; }
+    else { const rh=s/w; let cx=x; r.forEach(i=>{const rw=i.a/rh; out.push(Object.assign(i,{x:cx,y,w:rw,h:rh})); cx+=rw}); y+=rh; h-=rh; } };
+  while(rest.length){ const side=Math.min(w,h); const it=rest[0];
+    if(worst(row.concat([it]),side)<=worst(row,side)){ row.push(it); rest.shift(); } else { place(row); row=[]; } }
+  if(row.length) place(row);
+  return out;
+}
+function drawTreemap(v){
+  const el=$("treemap"); const W=el.clientWidth, H=el.clientHeight;
+  let items=v.children.filter(c=>c.size>0).slice(0,60).map((c,i)=>({value:c.size,name:c.name,path:c.path,prot:c.protected,nav:c.has_children||c.files>0,col:PALETTE[i%PALETTE.length]}));
+  const restSize=v.children.slice(60).reduce((a,c)=>a+c.size,0);
+  if(restSize>0) items.push({value:restSize,name:"Otras carpetas",col:"#3a2d29"});
+  if(v.own_size>0) items.push({value:v.own_size,name:"Archivos sueltos",files:true});
+  items.sort((a,b)=>b.value-a.value);
+  const rects=squarify(items,0,0,W,H);
+  el.innerHTML=rects.length? rects.map(r=>`<div class="tile ${r.files?"files":""} ${r.prot?"prot":""}" style="left:${r.x}px;top:${r.y}px;width:${Math.max(r.w,0)}px;height:${Math.max(r.h,0)}px;background:linear-gradient(160deg,${r.col||"#333"},#0b0909 160%)"
+      ${r.path&&r.nav?`onclick='showPath(${J(r.path)})'`:""} title="${esc(r.name)} · ${fmt(r.value)}${r.prot?" · protegido: "+esc(r.prot):""}">
+      ${r.w>60&&r.h>34?`<div class="tn">${esc(r.name)}</div><div class="ts">${fmt(r.value)}</div>`:""}</div>`).join("")
+    : `<div class="empty" style="padding:30px">Carpeta vacía.</div>`;
+}
+window.addEventListener("resize",()=>{ if(curView) drawTreemap(curView); });
+
+// ===================== DUPLICADOS =====================
+let dupRoots=[], dupJob=null, dupRes=null, dupShown=0; const marked=new Set();
+function addDupRoot(p){ p=(p||$("dupPath").value).trim(); if(!p) return; if(!dupRoots.includes(p)) dupRoots.push(p); $("dupPath").value=""; renderRoots(); }
+function renderRoots(){ $("dupRoots").innerHTML=dupRoots.length? dupRoots.map((r,i)=>`<span class="chip">${esc(r)}<button onclick="dupRoots.splice(${i},1);renderRoots()">×</button></span>`).join("") : '<span class="empty">Aún no agregas carpetas.</span>'; }
+async function startDupes(){
+  if(!dupRoots.length) return toast("Agrega al menos una carpeta",true);
+  try{
+    const j=await invoke("start_dupes",{roots:dupRoots,minMb:parseFloat($("dupMin").value||"1")}); dupJob=j.id;
+    $("dupProg").classList.add("on"); $("dupCard").style.display="none";
+    const f=await poll(j.id,j=>{const p=j.progress||{};
+      $("dupProgTxt").textContent= p.phase==="comparando contenido"
+        ? `${p.engine||""} › comparando · ${N(p.hashed)} verificados de ${N(p.candidates)} candidatos · ${fmt(p.hashed_bytes||0)} leídos · ${j.elapsed}s`
+        : `${p.engine||""} › listando · ${N(p.files)} archivos · ${j.elapsed}s`;
+      $("dupCur").textContent=p.current||"";});
+    $("dupProg").classList.remove("on");
+    if(f.state==="error") return toast(f.error,true);
+    dupRes=f.result; marked.clear(); dupShown=0;
+    $("dupCard").style.display="block";
+    const nVer=dupRes.groups.filter(g=>g.verified).length;
+    $("dupSummary").innerHTML=`<div class="stat"><b>${N(dupRes.group_count)}</b><small>grupos de duplicados</small></div>
+      <div class="stat red"><b>${fmt(dupRes.total_dup_bytes)}</b><small>en copias repetidas</small></div>
+      <div class="stat green"><b>${fmt(dupRes.total_reclaimable)}</b><small>recuperable en tus discos</small></div>
+      <div class="stat"><b>${N(nVer)}</b><small>verificados por contenido</small></div>
+      <div class="stat"><b>${f.elapsed}s</b><small>tiempo total</small></div>`;
+    $("dupGroups").innerHTML=""; renderGroups(); updateSel();
+    if(f.state==="cancelled") toast("Búsqueda cancelada: resultados parciales.");
+  }catch(e){ $("dupProg").classList.remove("on"); toast(errMsg(e),true); }
+}
+function renderGroups(){
+  if(!dupRes) return;
+  const next=dupRes.groups.slice(dupShown,dupShown+150);
+  $("dupGroups").insertAdjacentHTML("beforeend",next.map((g,k)=>{ const gi=dupShown+k;
+    const name=g.files[0].path.split(/[\\\/]/).pop();
+    return `<details class="group"><summary><span class="gn">${esc(name)}</span>
+      <span class="badge ${g.verified?"ok":"maybe"}">${g.verified?"idéntico":"probable"}</span>
+      <span style="color:var(--text-dim);font-size:12.5px;font-family:var(--mono)">${g.files.length}× · ${fmt(g.size)}</span>
+      <b style="min-width:90px;text-align:right;font-family:var(--mono);color:var(--magma-hot)">${fmt(g.reclaimable)}</b></summary>
+      <div class="files">${g.verified?"":`<div style="font-size:12px;color:var(--amber);padding:4px">Incluye archivos solo en la nube: comparados por nombre y tamaño, no por contenido.</div>`}
+      ${g.files.map((f,fi)=>`<label class="frow"><input type="checkbox" data-g="${gi}" data-f="${fi}" ${f.protected?"disabled":""} ${marked.has(f.path)?"checked":""} onchange="toggleMark(this)">
+        <span class="fp">${esc(f.path)}${f.cloud?'<span class="badge cloud">nube</span>':""}${f.protected?`<span class="badge prot" title="${esc(f.protected)}">⛨ ${esc(f.protected)}</span>`:""}</span>
+        <a class="lnk" onclick='event.preventDefault();openPath(${J(f.path)})'>↗</a></label>`).join("")}</div></details>`;}).join(""));
+  dupShown+=next.length;
+  $("dupMore").style.display=dupShown<dupRes.groups.length?"inline-flex":"none";
+}
+function toggleMark(cb){ const f=dupRes.groups[cb.dataset.g].files[cb.dataset.f]; cb.checked? marked.add(f.path): marked.delete(f.path); updateSel(); }
+function updateSel(){
+  let n=0,b=0; dupRes&&dupRes.groups.forEach(g=>g.files.forEach(f=>{ if(marked.has(f.path)){n++; if(!f.cloud) b+=g.size;} }));
+  $("selInfo").textContent=n? `${n} marcados · libera ${fmt(b)}` : "";
+}
+function autoMark(){
+  marked.clear();
+  dupRes.groups.forEach(g=>{
+    const cand=g.files.map((f,i)=>({f,i}));
+    const keep=cand.find(c=>c.f.protected) || cand.slice().sort((a,b)=>a.f.mtime-b.f.mtime)[0];
+    cand.forEach(c=>{ if(c!==keep && !c.f.protected && !c.f.cloud) marked.add(c.f.path); });
+  });
+  document.querySelectorAll("#dupGroups input[type=checkbox]").forEach(cb=>{ const f=dupRes.groups[cb.dataset.g].files[cb.dataset.f]; cb.checked=marked.has(f.path); });
+  updateSel(); toast("Marcadas las copias locales sobrantes. Revisa antes de enviar.");
+}
+function clearMarks(){ marked.clear(); document.querySelectorAll("#dupGroups input[type=checkbox]").forEach(cb=>cb.checked=false); updateSel(); }
+async function trashMarked(){
+  if(!marked.size) return toast("No hay nada marcado",true);
+  const bad=dupRes.groups.filter(g=>g.files.every(f=>marked.has(f.path)));
+  if(bad.length) return toast(`En ${bad.length} grupo(s) marcaste todas las copias. Deja al menos una.`,true);
+  const items=[]; dupRes.groups.forEach(g=>g.files.forEach(f=>{ if(marked.has(f.path)) items.push({path:f.path,size:g.size}); }));
+  if(await trashPaths(items,"Enviar duplicados a la papelera")){
+    dupRes.groups.forEach(g=>g.files=g.files.filter(f=>!marked.has(f.path)));
+    dupRes.groups=dupRes.groups.filter(g=>g.files.length>1);
+    marked.clear(); dupShown=0; $("dupGroups").innerHTML=""; renderGroups(); updateSel();
+  }
+}
+
+// ===================== CACHÉS =====================
+let cacheData=null;
+async function scanCaches(){
+  const ages={}; document.querySelectorAll("[data-age]").forEach(i=>ages[i.dataset.age]=parseInt(i.value||"0"));
+  $("cacheProg").classList.add("on");
+  try{
+    const j=await invoke("start_caches",{ages});
+    const f=await poll(j.id,j=>$("cacheCur").textContent=(j.progress||{}).current||"");
+    $("cacheProg").classList.remove("on");
+    if(f.state==="error") return toast(f.error,true);
+    cacheData=f.result; renderCaches();
+  }catch(e){ $("cacheProg").classList.remove("on"); toast(errMsg(e),true); }
+}
+function renderCaches(){
+  const t=cacheData.targets;
+  $("cacheOut").innerHTML=`<table><thead><tr><th>Caché</th><th style="text-align:right">Total</th><th>Antigüedad mínima</th><th style="text-align:right">Se puede limpiar</th><th></th></tr></thead><tbody>`+
+    t.map(c=>`<tr><td><b>${esc(c.name)}</b><div style="font-size:12.5px;color:var(--text-dim)">${esc(c.note)}</div><div style="font-size:11.5px;color:var(--text-faint);font-family:var(--mono)" class="path">${esc(c.path)}${c.exists?"":" · no existe"}</div></td>
+      <td class="num">${fmt(c.total)}<div style="font-size:11px;color:var(--text-faint)">${N(c.files)} archivos</div></td>
+      <td><input type="number" min="0" data-age="${c.id}" value="${c.min_age}" style="width:80px"> <span style="color:var(--text-dim)">días</span></td>
+      <td class="num"><b style="color:var(--helecho)">${fmt(c.eligible)}</b><div style="font-size:11px;color:var(--text-faint)">${N(c.eligible_files)} archivos</div></td>
+      <td class="act"><button class="btn small" ${c.eligible_files?"":"disabled"} onclick="cleanCache('${c.id}')">A la papelera</button></td></tr>`).join("")+
+    `</tbody></table><p class="hint" style="margin-top:10px">Si cambias la antigüedad, pulsa <a class="lnk" onclick="scanCaches()">revisar de nuevo</a> para recalcular.</p>
+    <h3 style="margin-top:18px">Papeleras de reciclaje</h3><p class="hint">Solo informativo: la app nunca vacía papeleras.</p>
+    <div class="summary">${cacheData.bins.map(b=>`<div class="stat"><b>${fmt(b.size)}</b><small>${esc(b.drive)}</small></div>`).join("")}</div>`;
+}
+async function cleanCache(id){
+  const c=cacheData.targets.find(x=>x.id===id);
+  const age=parseInt(document.querySelector(`[data-age="${id}"]`).value||"0");
+  if(age!==c.min_age) return toast("Cambiaste la antigüedad: pulsa «revisar de nuevo» primero.",true);
+  if(!await confirmTrash(`Limpiar ${c.name}`,[{path:`${N(c.eligible_files)} archivos con ${age} o más días en ${c.path}`,size:c.eligible}])) return;
+  try{
+    const j=await invoke("clean_cache",{id,minAge:age});
+    const f=await poll(j.id);
+    if(f.state==="error") return toast(f.error,true);
+    const r=f.result||{};
+    if(r.ok) toast(`${c.name}: ${N(r.count)} archivos (${fmt(r.bytes)}) a la papelera.`); else toast("No se pudo completar: "+(r.errors||[]).join(", "),true);
+    scanCaches();
+  }catch(e){ toast(errMsg(e),true); }
+}
+
+// ===================== REGLAS =====================
+async function loadRules(){
+  const c=await invoke("get_config");
+  $("rPaths").value=c.protected_paths.join("\n"); $("rKw").value=c.protected_keywords.join("\n"); $("rExt").value=c.protected_extensions.join("\n");
+  $("rNv").value=c.nvidia_min_age_days; $("rTmp").value=c.temp_min_age_days; $("rDup").value=c.dup_min_size_mb; $("dupMin").value=c.dup_min_size_mb; $("rEv").checked=c.use_everything;
+}
+async function saveRules(){
+  const lines=id=>$(id).value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  try{
+    await invoke("save_config",{cfg:{protected_paths:lines("rPaths"),protected_keywords:lines("rKw"),protected_extensions:lines("rExt"),
+      nvidia_min_age_days:parseInt($("rNv").value||"365"),temp_min_age_days:parseInt($("rTmp").value||"2"),dup_min_size_mb:parseFloat($("rDup").value||"1"),use_everything:$("rEv").checked}});
+    toast("Reglas guardadas."); loadRules(); loadEngine();
+  }catch(e){ toast(errMsg(e),true); }
+}
+async function testRule(){
+  const p=$("testPath").value.trim(); if(!p) return;
+  const r=await invoke("protected_reason",{path:p});
+  $("testOut").innerHTML=r? `<span class="badge prot">⛨ protegida</span> ${esc(r)}` : `<span class="badge maybe">sin protección</span> se podría enviar a la papelera.`;
+}
+
+renderRoots();
+loadEngine(); loadDrives().catch(e=>toast(errMsg(e),true)); loadRules().catch(e=>toast(errMsg(e),true));
+</script>
+</body>
+</html>

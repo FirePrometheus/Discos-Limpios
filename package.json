@@ -1,0 +1,13 @@
+{
+  "name": "discos-limpios",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build --no-bundle",
+    "dev": "tauri dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

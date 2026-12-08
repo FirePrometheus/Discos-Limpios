@@ -1,0 +1,29 @@
+name: Proponer una mejora
+description: Una idea para hacer Discos+Limpios más útil
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué problema resolvería?
+      placeholder: "Me cuesta… / Me gustaría poder…"
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: Cómo te imaginas la solución.
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+  - type: checkboxes
+    id: principios
+    attributes:
+      label: Principios del proyecto
+      options:
+        - label: La propuesta mantiene que nada se borra sin pasar por la Papelera y que lo protegido no se toca.
+          required: true
