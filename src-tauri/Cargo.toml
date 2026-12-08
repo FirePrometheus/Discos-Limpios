@@ -1,6 +1,6 @@
 [package]
 name = "discos-limpios"
-version = "2.0.0"
+version = "2.1.0"
 description = "Discos+Limpios: mapa de discos, duplicados y limpieza de cachés para Windows"
 license = "MIT"
 repository = "https://github.com/FirePrometheus/Discos-Limpios"

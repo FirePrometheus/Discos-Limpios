@@ -64,3 +64,14 @@ Si Everything no responde, o no tiene la carpeta en su índice, se usa automáti
 - **Rojo volcánico** (`--magma`, `--magma-hot`, `--ember`): color principal y acciones.
 - **Negro volcánico** (`--obsidian`, `--basalt`, `--ash`, `--slag`): fondos y estructura.
 - **Verde selva valdiviana** (`--selva`, `--helecho`, `--musgo`): elementos protegidos, estados sanos y espacio recuperable.
+
+## Instalador
+
+El instalador lo genera Tauri con NSIS (`bundle.windows.nsis` en `tauri.conf.json`):
+
+- `installMode: currentUser`: se instala en `%LOCALAPPDATA%\Discos+Limpios`, sin UAC.
+- `webviewInstallMode: downloadBootstrapper`: si falta WebView2, lo descarga e instala en silencio.
+- `src-tauri/windows/hooks.nsh`: después de instalar, ejecuta `obtener-everything-sdk.ps1` para traer `Everything64.dll`, que es opcional. Al desinstalar, la elimina.
+- Las imágenes del asistente están en `src-tauri/windows/*.bmp`.
+
+En GitHub Actions, cada etiqueta `v*` publica `Discos-Limpios-Setup.exe` con un nombre fijo, de modo que el enlace `releases/latest/download/Discos-Limpios-Setup.exe` siempre apunta a la última versión. También publica el `.zip` portable y `SHA256SUMS.txt`.

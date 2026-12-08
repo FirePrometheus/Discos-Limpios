@@ -16,7 +16,11 @@
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0b0909" alt="Windows 10 y 11">
 </p>
 
-<p align="center"><a href="#english">English summary below</a></p>
+<p align="center">
+  <a href="https://github.com/FirePrometheus/Discos-Limpios/releases/latest/download/Discos-Limpios-Setup.exe"><img src="docs/boton-descarga.svg" width="420" alt="Descargar Discos+Limpios para Windows"></a>
+  <br>
+  <sub><a href="#instalación">Otras formas de instalar</a> · <a href="https://github.com/FirePrometheus/Discos-Limpios/releases/latest">Notas de la versión</a> · <a href="#english">English</a></sub>
+</p>
 
 ![Mapa de uso de una unidad](docs/captura-mapa.png)
 
@@ -42,17 +46,38 @@
 
 ## Instalación
 
-1. Descarga el `.zip` de la [última versión](https://github.com/FirePrometheus/Discos-Limpios/releases/latest) y descomprímelo donde quieras.
-2. Abre `Discos-Limpios.exe`. No necesita instalación ni permisos de administrador. Usa WebView2, que ya viene con Windows 11.
-3. *(Opcional, recomendado)* Para la velocidad máxima instala [Everything](https://www.voidtools.com/) y ejecuta `obtener-everything-sdk.ps1`, que descarga `Everything64.dll` desde el sitio oficial de voidtools y la deja junto al `.exe`:
+### Opción 1: instalador (recomendada)
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\obtener-everything-sdk.ps1
-   ```
+1. Descarga **[Discos-Limpios-Setup.exe](https://github.com/FirePrometheus/Discos-Limpios/releases/latest/download/Discos-Limpios-Setup.exe)**.
+2. Ábrelo y pulsa *Siguiente* → *Instalar*. **No pide permisos de administrador**: se instala solo para tu usuario.
+3. Abre **Discos+Limpios** desde el menú Inicio.
 
-   Sin la DLL, la app funciona igual con su propio recorrido paralelo.
+Durante la instalación también ocurre lo siguiente, sin que tengas que hacer nada:
 
-Para anclarla a la barra de tareas: con la app abierta, haz clic derecho en su ícono y elige *Anclar a la barra de tareas*.
+- Si al PC le falta **WebView2** (algunos Windows 10), el instalador lo descarga de Microsoft.
+- Se descarga el **acelerador de Everything** (`Everything64.dll`) desde el sitio oficial de voidtools, después de verificar su firma digital. Es opcional: sin internet, la app funciona igual. Para la máxima velocidad, instala también [Everything](https://www.voidtools.com/) y déjalo abierto.
+
+> **Si Windows muestra "Windows protegió su PC"**: el instalador todavía no tiene firma digital de pago, así que SmartScreen lo marca como poco conocido. Pulsa **Más información → Ejecutar de todas formas**. Si quieres comprobar que el archivo es el original, compara su huella con la publicada en `SHA256SUMS.txt` de cada versión:
+> ```powershell
+> Get-FileHash .\Discos-Limpios-Setup.exe -Algorithm SHA256
+> ```
+
+**Actualizar:** descarga el instalador nuevo y ejecútalo; reemplaza la versión anterior y conserva tus reglas.
+**Desinstalar:** *Configuración → Aplicaciones → Aplicaciones instaladas → Discos+Limpios → Desinstalar*.
+
+### Opción 2: una línea en PowerShell
+
+```powershell
+irm https://raw.githubusercontent.com/FirePrometheus/Discos-Limpios/main/instalar.ps1 | iex
+```
+
+Descarga el último instalador, lo ejecuta en modo silencioso y abre la app. Puedes [leer el script](instalar.ps1) antes de ejecutarlo.
+
+### Opción 3: portable (sin instalar)
+
+Descarga `Discos-Limpios-portable-windows-x64.zip` desde la [última versión](https://github.com/FirePrometheus/Discos-Limpios/releases/latest), descomprímelo y abre `Discos-Limpios.exe`. Para activar el acelerador de Everything, ejecuta `obtener-everything-sdk.ps1`, que viene en el mismo `.zip`.
+
+**Anclar a la barra de tareas:** con la app abierta, haz clic derecho en su ícono y elige *Anclar a la barra de tareas*.
 
 ## Uso rápido
 
@@ -74,10 +99,10 @@ Requisitos:
 git clone https://github.com/FirePrometheus/Discos-Limpios.git
 cd Discos-Limpios
 npm ci
-npx tauri build --no-bundle      # o: .\compilar.ps1
+npx tauri build      # o: .\compilar.ps1
 ```
 
-El ejecutable queda en `src-tauri\target\release\discos-limpios.exe`. Para desarrollo con recarga: `npx tauri dev`.
+El ejecutable queda en `src-tauri\target\release\Discos-Limpios.exe` y el instalador en `src-tauri\target\release\bundle\nsis\`. Para desarrollo con recarga: `npx tauri dev`.
 
 La arquitectura está explicada en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
@@ -112,4 +137,6 @@ Las contribuciones son bienvenidas. Lee [CONTRIBUTING.md](CONTRIBUTING.md) y el 
 - OneDrive-aware: cloud-only files are never downloaded.
 - Protection rules (folders, keywords, extensions). Everything is sent to the Recycle Bin, never deleted permanently.
 
-The interface is currently in Spanish. See the build instructions above. Licensed under MIT.
+**Download:** [Discos-Limpios-Setup.exe](https://github.com/FirePrometheus/Discos-Limpios/releases/latest/download/Discos-Limpios-Setup.exe). It is a per-user installer and needs no admin rights. If SmartScreen warns you, click *More info → Run anyway*. You can also install with `irm https://raw.githubusercontent.com/FirePrometheus/Discos-Limpios/main/instalar.ps1 | iex`.
+
+The interface is currently in Spanish. Licensed under MIT.

@@ -31,16 +31,23 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Compilar
-        run: npx tauri build --no-bundle
+      - name: Compilar app e instalador
+        run: npx tauri build
 
       - name: Empaquetar
         shell: pwsh
         run: |
-          New-Item -ItemType Directory dist | Out-Null
-          Copy-Item src-tauri/target/release/discos-limpios.exe dist/Discos-Limpios.exe
-          Copy-Item README.md, LICENSE, THIRD_PARTY_NOTICES.md, scripts/obtener-everything-sdk.ps1 dist/
-          Compress-Archive -Path dist/* -DestinationPath "Discos-Limpios-${{ github.ref_name }}-windows-x64.zip"
+          New-Item -ItemType Directory dist, portable | Out-Null
+          # Instalador con nombre estable: el enlace "latest/download/Discos-Limpios-Setup.exe" nunca cambia
+          Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1 |
+            Copy-Item -Destination dist/Discos-Limpios-Setup.exe
+          Copy-Item src-tauri/target/release/Discos-Limpios.exe portable/
+          Copy-Item README.md, LICENSE, THIRD_PARTY_NOTICES.md, scripts/obtener-everything-sdk.ps1 portable/
+          Compress-Archive -Path portable/* -DestinationPath dist/Discos-Limpios-portable-windows-x64.zip
+          Get-ChildItem dist -File | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+          } | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+          Get-Content dist/SHA256SUMS.txt
 
       - uses: actions/upload-artifact@v4
         with:
@@ -51,5 +58,5 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: Discos-Limpios-*.zip
+          files: dist/*
           generate_release_notes: true

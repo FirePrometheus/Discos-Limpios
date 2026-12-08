@@ -8,6 +8,7 @@ Discos+Limpios se distribuye bajo licencia MIT. Incluye o usa los siguientes com
 | [BLAKE3](https://github.com/BLAKE3-team/BLAKE3) | Hash de archivos | CC0-1.0 / Apache-2.0 |
 | [Rayon](https://github.com/rayon-rs/rayon) | Paralelismo | MIT / Apache-2.0 |
 | [regex](https://github.com/rust-lang/regex), [serde](https://serde.rs/), [libloading](https://github.com/nagisa/rust_libloading) | Utilidades | MIT / Apache-2.0 (libloading: ISC) |
+| [NSIS](https://nsis.sourceforge.io/) | Instalador de Windows (lo genera Tauri) | zlib/libpng |
 | [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) | Fuente de la interfaz (incluida en `ui/fonts`) | SIL Open Font License 1.1 |
 | [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | Fuente monoespaciada (incluida en `ui/fonts`) | SIL Open Font License 1.1 |
 

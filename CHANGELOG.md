@@ -5,6 +5,18 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [2.1.0] - 2026-12-08
+
+### Agregado
+- **Instalador para Windows** (`Discos-Limpios-Setup.exe`): sin permisos de administrador, en español, instala WebView2 si falta y descarga el acelerador de Everything (con verificación de firma). Aparece en *Aplicaciones instaladas* para desinstalar.
+- Instalación en una línea con PowerShell (`instalar.ps1`).
+- Botón de descarga en la portada del repositorio, que siempre apunta a la última versión.
+- `SHA256SUMS.txt` en cada versión, para verificar las descargas.
+
+### Cambiado
+- El ejecutable ahora se llama `Discos-Limpios.exe`.
+- La versión portable se publica como `Discos-Limpios-portable-windows-x64.zip`.
+
 ## [2.0.0] - 2026-12-08
 
 Primera versión pública.
@@ -25,5 +37,6 @@ Primera versión pública.
 
 Prototipo interno en Python con interfaz web local (no publicado).
 
-[Sin publicar]: https://github.com/FirePrometheus/Discos-Limpios/compare/v2.0.0...HEAD
+[Sin publicar]: https://github.com/FirePrometheus/Discos-Limpios/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/FirePrometheus/Discos-Limpios/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/FirePrometheus/Discos-Limpios/releases/tag/v2.0.0
